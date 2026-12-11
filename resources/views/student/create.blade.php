@@ -1,40 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
-    <h1>Add Student</h1>
+@extends('layouts.app')
 
-    <form action="{{ route('students.store') }}" method="POST">
-        @csrf
+@section('title', 'Add Student')
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
-        @error('name') <p>{{ $message }}</p> @enderror
-        <br><br>
+@section('content')
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}">
-        @error('email') <p>{{ $message }}</p> @enderror
-        <br><br>
+<h1>Add Student</h1>
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone') }}">
-        @error('phone') <p>{{ $message }}</p> @enderror
-        <br><br>
+@include('partials.errors')
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br><br>
+<form action="{{ route('students.store') }}" method="POST">
+    @csrf
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        <br><br>
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ old('name') }}">
+    <br><br>
 
-        <button type="submit">Save Student</button>
-    </form>
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ old('email') }}">
+    <br><br>
 
-    <a href="{{ route('students.index') }}">Back to Students</a>
-</body>
-</html>
+    <label>Phone:</label>
+    <input type="text" name="phone" value="{{ old('phone') }}">
+    <br><br>
+
+    <label>Address:</label>
+    <textarea name="address">{{ old('address') }}</textarea>
+    <br><br>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
+    <br><br>
+
+    <button type="submit">Save Student</button>
+</form>
+
+<a href="{{ route('students.index') }}">Back to Students</a>
+
+@endsection
