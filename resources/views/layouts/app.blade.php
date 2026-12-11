@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,10 @@
             margin-right: 20px;
         }
 
+        nav button {
+            cursor: pointer;
+        }
+
         .container {
             background: white;
             padding: 20px;
@@ -38,10 +43,7 @@
 </head>
 <body>
 
-    <nav>
-        <a href="{{ route('students.index') }}">Students</a>
-        <a href="{{ route('courses.index') }}">Courses</a>
-    </nav>
+    <x-navbar />
 
     <div class="container">
 
